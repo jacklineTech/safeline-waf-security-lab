@@ -51,3 +51,18 @@ and recorded it as Blocked in the security logs.
 
 The request was used only as a detection test against the
 authorized local lab environment.
+
+## False-Positive Validation
+
+Three additional benign search requests were tested:
+
+| Test input | HTTP response | Result |
+|---|---|---|
+| hello world 123 | 200 OK | Allowed |
+| URL-encoded special characters (&, =, +) | 200 OK | Allowed |
+| Jackie's computer | 200 OK | Allowed |
+
+All three requests passed through SafeLine without being blocked.
+No false positives were observed in these tests.
+
+**Test date:** 21 December 2026
