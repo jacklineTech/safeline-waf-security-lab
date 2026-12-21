@@ -33,3 +33,21 @@ This confirms that legitimate HTTP traffic is permitted while the
 previously tested malicious requests were blocked.
 
 **Test date:** 21 December 2026
+
+## Command Injection Test
+
+**Test:** Command injection pattern
+**Request:** GET /?cmd=%3Bcat%20%2Fetc%2Fpasswd
+**Expected result:** Malicious request detected and blocked.
+**HTTP response:** 403 Forbidden
+**SafeLine classification:** Cmd Inj
+**SafeLine action:** Blocked
+**Source IP:** 127.0.0.1
+**Test date:** 21 December 2026
+**Status:** PASS
+
+SafeLine identified the request as Command Injection (Cmd Inj)
+and recorded it as Blocked in the security logs.
+
+The request was used only as a detection test against the
+authorized local lab environment.
