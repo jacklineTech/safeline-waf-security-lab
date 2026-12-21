@@ -27,7 +27,8 @@ The lab uses a locally hosted test application to examine how a WAF identifies a
 | Test hostname | safeline-lab.test |
 | Application port | 8080 |
 | SafeLine management port | 9443 |
-| Tengine listener | 65443 |
+| SafeLine Tengine listener | `0.0.0.0:80` |
+| Additional Tengine listener | `65443` |
 
 ## Architecture
 
@@ -42,8 +43,17 @@ The following attack categories were tested:
 | SQL Injection | Blocked |
 | Cross-Site Scripting (XSS) | Blocked |
 | Directory Traversal / File Include | Blocked |
+| Command Injection | Blocked |
 
-The tests returned HTTP 403 responses. SafeLine's attack event interface also recorded the corresponding blocked requests.
+All four simulated attack categories returned HTTP 403 responses and were recorded as blocked security events in SafeLine.
+
+Four benign requests (normal GET, harmless search text, URL-encoded special characters, and an apostrophe in search text) returned HTTP 200 OK. No false positives were observed in these four benign requests; this is a limited sample.
+
+See [Configuration Documentation](documentation/configuration.md) and [Security Analysis](investigations/security-analysis.md).
+
+## Evidence
+
+Screenshots of the SafeLine event list and event details are in the [screenshots directory](screenshots/): `attack-events-list.png` and `attack-event-details.png`.
 
 See [Test Results](attack-testing/results.md).
 
